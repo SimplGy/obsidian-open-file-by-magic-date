@@ -78,18 +78,31 @@ export default class MagicFileHotkeyPlugin extends Plugin {
 
 			// repeatedly calling with the same ID appears to be effectively an "update" operation
 			if (fileNameSpec) {
+				// a local closure to capture the file-name *and* generate a current date base on 'now'
+				const openFileClosure = (newTab:boolean) => {
+					const fileName = lockInDate(fileNameSpec);
+					this.openFile(fileName, newTab);
+				}
+				// open in existing or new-tab
 				this.addCommand({
 					id,
-					name: `${i+1} ${ICONS[i]}  '${egName}'`,
+					name: `${i+1} ${ICONS[i]}  '${egName}' (new tab)`,
 					callback: () => {
-						const fileName = lockInDate(fileNameSpec);
-						this.openFile(fileName);
+						openFileClosure(/*newTab=*/true)
 					},
 					// doesn't prevent from showing as an available hotkey:
 					// checkCallback: (checking) => {
 					// 	if (!fileNameSpec) return false; // not available
 					// 	return true;
 					// }
+				});
+				// open in existing or current-tab
+				this.addCommand({
+					id,
+					name: `${i+1} ${ICONS[i]}  '${egName}'`,
+					callback: () => {
+						openFileClosure(/*newTab=*/false)
+					},
 				});
 			}
 			// TODO: remove commands
@@ -100,7 +113,7 @@ export default class MagicFileHotkeyPlugin extends Plugin {
 	// This would be simple, except for one thing:
 	// the file you want to open might ALREADY be open in another tab.
 	// That's the reason for "iterateAllLeaves"
-	openFile(fileName: string) {
+	openFile(fileName: string, newTab: boolean) {
 		
 		// See if there's a tab open with this file in it:
 		let found = false;
@@ -130,7 +143,7 @@ export default class MagicFileHotkeyPlugin extends Plugin {
 				openViewState?: OpenViewState // no idea. https://marcus.se.net/obsidian-plugin-docs/reference/typescript/interfaces/OpenViewState
 				)
 			*/
-			this.app.workspace.openLinkText(fileName, "", true);
+			this.app.workspace.openLinkText(fileName, "", newTab);
 		}
 	}
 }
