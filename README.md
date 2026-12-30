@@ -1,6 +1,6 @@
 # Obsidian - Open File by Magic Date
 
-Plugin for [Obsidian](https://obsidian.md)
+Plugin for [Obsidian](https://obsidian.md). Community page: [link](https://community.obsidian.md/plugins/obsidian-open-file-by-magic-date).
 
 ## Summary
 
@@ -22,9 +22,11 @@ My use case: Open the note for "most recent monday". But, you can use it for any
 
 ## Installing
 
-1. Open settings -> Third party plugin -> Disable Safe mode
-1. Click "Browse community plugins" -> Search for "Magic File Hotkey"
+1. Open settings -> Community plugins -> Turn off Restricted mode
+1. Click "Browse" -> Search for "Open File by Magic Date"
 1. Install it, then click "enable"
+
+Requires Obsidian 1.7.2 or later.
 
 ## Technical Details
 
@@ -45,16 +47,29 @@ str = str.replace(/{(.*)}/g, (_match, captured) => now.format(captured));
 ### Building
 
 ```
-# npm install
+npm install
 npm run dev
 ```
 
 (for auto refreshing) install `git clone https://github.com/pjeby/hot-reload.git` and turn it on
 
+### Checking
+
+```
+npm run lint       # the same checks the community directory scanner runs
+npm run typecheck
+npm run build      # writes main.js
+```
+
+`npm run lint` runs the [obsidianmd ESLint plugin](https://github.com/obsidianmd/eslint-plugin), which
+is what the community directory's scanner uses, so the findings it reports are the findings the
+plugin's scorecard shows after a release.
+
 ### TODOs
 
 - [x] Support multiple files, different hotkeys for each
-- [ ] when a filespec is removed, remove the associated hotkey command -- might not be possible
+- [x] when a filespec is removed, remove the associated hotkey command (`removeCommand`, needs 1.7.2)
+- [ ] Adopt the declarative settings API (`getSettingDefinitions`) so settings show up in Obsidian 1.13+ settings search. Needs `minAppVersion` 1.13.0, or a dual implementation.
 - [x] Fix: the hotkey does not rename correctly when you edit the path (requires Obsidian restart)
 - [x] Fix: the hotkey does not stick around correctly when you edit the path (requires choosing a hotkey again after restart)
 - [x] Detect when the file exists, to help people check their syntax easily. ([example implementation](https://github.com/SilentVoid13/Templater/commit/e4273b706465df012648b8a0163018f4925b5808) of file.exists from the templater plugin)
@@ -63,15 +78,17 @@ npm run dev
 ### Releasing
 
 1. Update the version in `package.json` (only)
-2. `npm run version`
+2. `npm run version` — bumps `manifest.json` and records the release in `versions.json`
 3. `git push`
 
-> This will trigger `.github/workflows/release.yml`.
-> 
-> verify the workflow is running [here](https://github.com/SimplGy/obsidian-open-file-by-magic-date/actions).
-> Verify [releases here](https://github.com/SimplGy/obsidian-open-file-by-magic-date/releases)
+> The tag pushed by step 2 triggers `.github/workflows/release.yml`, which builds the plugin,
+> attests `main.js`, `manifest.json` and `styles.css`, and opens a **draft** GitHub release.
+>
+> - verify the workflow is running [here](https://github.com/SimplGy/obsidian-open-file-by-magic-date/actions).
+> - Verify [releases here](https://github.com/SimplGy/obsidian-open-file-by-magic-date/releases)
 
-4. (you're done) simply doing a github release and running release.yml will make the new version of the plugin available on the Obsidian marketplace. Nice!
+4. Edit the draft release, add notes, and press **Publish release**. Publishing is what makes the
+   new version available on the Obsidian community directory. Nice!
 
 ## Thanks and credit
 

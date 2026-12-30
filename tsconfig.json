@@ -1,22 +1,22 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
     "inlineSourceMap": true,
     "inlineSources": true,
     "module": "ESNext",
-    "target": "es5",
-    "allowJs": true,
-    "noImplicitAny": true,
-    "moduleResolution": "node",
+    "target": "ES2018",
+    "strict": true,
+    "moduleResolution": "bundler",
+    "rootDir": "src",
     "importHelpers": true,
     "lib": [
       "dom",
-      "es5",
-      "scripthost",
-      "es2015"
+      "es2018"
+    ],
+    "types": [
+      "node"
     ]
   },
   "include": [
-    "**/*.ts"
+    "src/**/*.ts"
   ]
 }

@@ -1,8 +1,9 @@
 {
 	"id": "obsidian-open-file-by-magic-date",
 	"name": "Open File by Magic Date",
-	"version": "0.1.2",
-	"description": "Define a Moment.js date pattern that specifies the file that is most important to you (eg: your daily/weekly/monthly note). Will create the file if it doesn't exist.",
+	"version": "0.1.3",
+	"minAppVersion": "1.7.2",
+	"description": "Define a Moment.js date pattern that specifies the file that is most important to you (e.g. your daily/weekly/monthly note). Will create the file if it doesn't exist.",
 	"author": "simplgy",
 	"authorUrl": "https://github.com/simplgy",
 	"isDesktopOnly": false
