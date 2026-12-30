@@ -47,7 +47,7 @@ str = str.replace(/{(.*)}/g, (_match, captured) => now.format(captured));
 ### Building
 
 ```
-npm install
+# npm install
 npm run dev
 ```
 
