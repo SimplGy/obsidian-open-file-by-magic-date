@@ -18,6 +18,16 @@
   margin-top: 20px;
 }
 
+/* the parsed path shown under each file setting */
+.magic-date-path {
+  color: inherit;
+}
+
+/* purple when the date syntax is active */
+.magic-date-path.magic-date-active {
+  color: var(--text-accent);
+}
+
 .flex-kids-y {
   display: flex;
   flex-direction: column;
